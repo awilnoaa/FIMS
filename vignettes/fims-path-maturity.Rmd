@@ -184,9 +184,8 @@ class LogisticMaturityInterface : public MaturityInterfaceBase {
 
 ```{r image-path-maturity-1, echo = FALSE, message=FALSE, out.width = '85%'}
 #| fig.alt: >
-#|   Diagram showing the maturity module path from R to
-#|   Rcpp, including the LogisticMaturityInterface and
-#|   LogisticMaturity classes with shared parameters.
+#|   Maturity module path from R to LogisticMaturity and
+#|   LogisticMaturityInterface.
 knitr::include_graphics("figures/fims-path-maturity-1.png")
 ```
 
@@ -307,9 +306,9 @@ The `add_to_fims_tmb` function repeats `add_to_fims_tmb_internal` four times to 
 
 ```{r image-path-maturity-2, echo = FALSE, message=FALSE, out.width = '100%'}
 #| fig.alt: >
-#|   Diagram showing the maturity module path from R and
-#|   Rcpp into the fims::LogisticMaturity class and the
-#|   fims::Information object using shared pointers.
+#|   Maturity module path from R and Rcpp 
+#|   to fims::LogisticMaturity and
+#|   fims::Information using shared pointers.
 knitr::include_graphics("figures/fims-path-maturity-2.png")
 ```
 
@@ -350,10 +349,9 @@ struct LogisticMaturity : public MaturityBase<Type> {
 
 ```{r image-path-maturity-3, echo = FALSE, message=FALSE, out.width = '100%'}
 #| fig.alt: >
-#|   Diagram showing the maturity module path from R
-#|   through Rcpp to fims::LogisticMaturity, including
-#|   shared pointers, the evaluate(x) method, and the
-#|   fims::Information object.
+#|   Maturity module path from R through Rcpp
+#|   to fims::LogisticMaturity with evaluate(x)
+#|   and shared pointers to fims::Information
 knitr::include_graphics("figures/fims-path-maturity-3.png")
 ```
 
@@ -452,10 +450,9 @@ Once we have set up the shared pointer, we can access maturity from within popul
 
 ```{r image-path-maturity-4, echo = FALSE, message=FALSE, out.width = '100%'}
 #| fig.alt: >
-#|   Diagram showing the maturity module inheritance
-#|   structure, where fims::LogisticMaturity inherits
-#|   from fims::MaturityBase and is linked to
-#|   fims::Population through a shared maturity pointer.
+#|   Maturity module inheritance and linkage
+#|   between fims::LogisticMaturity,
+#|   fims::MaturityBase, and fims::Population.
 knitr::include_graphics("figures/fims-path-maturity-4.png")
 ```
 
@@ -485,10 +482,9 @@ typedef typename std::map<uint32_t,
 
 ```{r image-path-maturity-5, echo = FALSE, message=FALSE, out.width = '100%'}
 #| fig.alt: >
-#|   Diagram showing how maturity models are stored in
-#|   fims::Information as a map of IDs to shared pointers,
-#|   and how the selected maturity model is retrieved and
-#|   linked to fims::Population.
+#|   Storage and linkage of maturity models
+#|   between fims::Information and
+#|   fims::Population.
 knitr::include_graphics("figures/fims-path-maturity-5.png")
 ```
 
@@ -505,10 +501,10 @@ info->maturity_models[maturity->id] = maturity;
 
 ```{r image-path-maturity-6, echo = FALSE, message=FALSE, out.width = '100%'}
 #| fig.alt: >
-#|   Diagram showing how maturity and population objects
-#|   are stored in fims::Information using IDs and shared
-#|   pointers, and how fims::Population retrieves the
-#|   linked maturity model for evaluation.
+#|   Maturity and population objects
+#|   in fims::Information using IDs and shared
+#|   pointers, with retrieval by
+#|   fims::Population for evaluation.
 knitr::include_graphics("figures/fims-path-maturity-6.png")
 ```
 
@@ -527,10 +523,10 @@ std::map<uint32_t, std::shared_ptr<fims_popdy::Population<Type> > > populations;
 
 ```{r image-path-maturity-7, echo = FALSE, message=FALSE, out.width = '100%'}
 #| fig.alt: >
-#|   Diagram showing how both maturity and population
-#|   objects are registered in fims::Information using
-#|   ID to shared pointer maps, enabling linkage between
-#|   fims::Population and the selected maturity model.
+#|   Registration of maturity and population
+#|   objects in fims::Information using
+#|   ID to shared pointer mappings, enabling
+#|   linkage to the selected maturity model.
 knitr::include_graphics("figures/fims-path-maturity-7.png")
 ```
 
@@ -571,11 +567,10 @@ Here, (\*it) is referring to the `maturity_models` map in information and (\*it)
 
 ```{r image-path-maturity-8, echo = FALSE, message=FALSE, out.width = '100%'}
 #| fig.alt: >
-#|   Diagram showing how fims::Information iterates over
-#|   populations and assigns the selected maturity model
-#|   to fims::Population, highlighted by the red circle
-#|   marking the shared maturity pointer used during
-#|   evaluation.
+#|   Assignment of the selected maturity
+#|   model to fims::Population as
+#|   fims::Information iterates
+#|   over populations.
 knitr::include_graphics("figures/fims-path-maturity-8.png")
 ```
 
